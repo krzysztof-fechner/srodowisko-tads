@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block tytul %}Brak dostępu (403){% endblock %}
+
+{% block tresc %}
+<h1>403</h1>
+<p>Brak dostępu. Nie masz uprawnień do wyświetlenia tej strony ani wykonania tej operacji.</p>
+<p><a href="{{ url_for('panel.index') }}">Powrót do panelu</a></p>
+{% endblock %}

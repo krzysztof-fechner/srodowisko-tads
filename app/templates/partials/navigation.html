@@ -4,6 +4,20 @@
     {% for r in regiony %}
         <a href="{{ url_for('panel.region', kod=r) }}">{{ r }}</a>
     {% endfor %}
-    <a href="{{ url_for('panel.nowy_raport') }}">Nowy raport</a>
-    <a href="{{ url_for('panel.wczytaj') }}">Wczytanie zbioru</a>
+    {% if current_user.is_authenticated and current_user.ma_role('analityk', 'kierownik') %}
+        <a href="{{ url_for('panel.nowy_raport') }}">Nowy raport</a>
+    {% endif %}
+    {% if current_user.is_authenticated and current_user.ma_role('kierownik') %}
+        <a href="{{ url_for('panel.wczytaj') }}">Wczytanie zbioru</a>
+    {% endif %}
 </nav>
+
+{% if current_user.is_authenticated %}
+    <span>{{ current_user.login }} ({{ current_user.rola }})</span>
+    <form method="post" action="{{ url_for('auth.wylogowanie') }}" style="display:inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Wyloguj</button>
+    </form>
+{% else %}
+    <a href="{{ url_for('auth.logowanie') }}">Zaloguj</a>
+{% endif %}

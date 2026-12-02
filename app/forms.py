@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileAllowed, FileField, FileRequired
-from wtforms import BooleanField, IntegerField, SelectField, SubmitField, TextAreaField
+from wtforms import BooleanField, IntegerField, SelectField, SubmitField, TextAreaField, PasswordField, StringField
 from wtforms.validators import InputRequired, Length, NumberRange, Optional, ValidationError
 
 ROK_MIN, ROK_MAX = 2020, 2030
@@ -8,6 +8,11 @@ ROK_MIN, ROK_MAX = 2020, 2030
 class FormularzBazowy(FlaskForm):
     class Meta:
         locales = ["pl"]
+class LogowanieForm(FormularzBazowy):
+    login = StringField("Login", validators=[InputRequired(message="Podaj login")])
+    haslo = PasswordField("Hasło", validators=[InputRequired(message="Podaj hasło")])
+    zapamietaj = BooleanField("Zapamiętaj mnie")
+    zaloguj = SubmitField("Zaloguj")
 
 class FiltrForm(FormularzBazowy):
     class Meta:

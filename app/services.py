@@ -109,8 +109,14 @@ def wczytaj_zbior(strumien):
 
     return numer - 1
 
-def zapisz_raport(rok, region, uwagi="", szczegoly=False):
-    raport = Raport(rok=rok, region=region, uwagi=uwagi, szczegoly=szczegoly)
+def zapisz_raport(rok, region, uwagi="", szczegoly=False, autor_id=None):
+    raport = Raport(
+        rok=rok,
+        region=region,
+        uwagi=uwagi,
+        szczegoly=szczegoly,
+        autor_id=autor_id,
+    )
     db.session.add(raport)
     try:
         db.session.commit()

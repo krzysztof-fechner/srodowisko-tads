@@ -6,4 +6,18 @@
 {% block tresc %}
 <h1>Raport {{ rok }}</h1>
 <p>Zapisane raporty: {{ zapisane | length }}</p>
+
+{% if zapisane %}
+<ul>
+    {% for r in zapisane %}
+    <li>
+        <strong>{{ r.region }}</strong> — autor: {{ r.autor.login if r.autor else "brak" }}
+        {% if r.uwagi %} ({{ r.uwagi }}){% endif %}
+        {% if moze_edytowac(r) %}
+            {# Jeśli masz w routes_panel.py trasy edycji/usuwania, tutaj je umieszczasz #}
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
 {% endblock %}

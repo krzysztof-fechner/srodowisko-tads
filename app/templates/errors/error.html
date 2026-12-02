@@ -1,9 +1,9 @@
-{# errors/error.html #}
 {% extends "base.html" %}
 
-{% block tytul %}Błąd {{ kod }}{% endblock %}
+{% block tytul %}Brak dostępu (403){% endblock %}
 
 {% block tresc %}
-<h1>{{ kod }}</h1>
-<p>{{ opis }}</p>
+<h1>403 — Brak dostępu</h1>
+<p>Nie masz uprawnień do wykonania tej operacji.</p>
+<p><a href="{{ url_for('panel.index') }}">Powrót do panelu</a></p>
 {% endblock %}
